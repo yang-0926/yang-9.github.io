@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>秋分展销 - 在线图书商城</title>
+      <link type="text/css" rel="stylesheet" href="view.css">
+</head>
+<body>
+    <!-- 固定导航栏 -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">秋分展销</a>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="#">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#">图书分类 ▼</a>
+                        <div class="dropdown-menu">
+                            <a href="#">小说</a>
+                            <a href="#">传记</a>
+                            <a href="#">历史</a>
+                            <a href="#">哲学</a>
+                            <a href="#">经济</a>
+                        </div>
+                    </li>
+                    <li><a href="#">热门推荐</a></li>
+                    <li><a href="#">新书上市</a></li>
+                </ul>
+            </nav>
+            
+            <!-- 登录功能 - 现在在导航菜单右侧 -->
+            <div class="user-actions">
+                <!-- 登录前显示登录按钮 -->
+                <div id="before-login">
+                    <button class="login-btn" id="login-trigger">登录/注册</button>
+                </div>
+                <!-- 登录后显示用户信息 -->
+                <div id="after-login" style="display: none;">
+                    <div class="user-info">
+                        <div class="user-avatar" id="user-avatar">U</div>
+                        <span class="user-name" id="user-name">用户</span>
+                        <button class="logout-btn" id="logout-btn">退出</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 登录弹窗 -->
+    <div class="login-modal" id="login-modal">
+        <div class="login-form">
+            <div class="login-header">
+                <h2 class="login-title">用户登录</h2>
+                <button class="close-btn" id="close-login">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">用户名/邮箱</label>
+                    <input type="text" id="username" name="username" placeholder="请输入用户名或邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                </div>
+                <div class="form-group remember-me">
+                    <label>
+                        <input type="checkbox" id="remember" name="remember">
+                        记住我
+                    </label>
+                </div>
+                <button type="submit" class="login-submit">登录</button>
+            </form>
+            <div class="form-footer">
+                <p>还没有账号？<a href="#" id="register-link">立即注册</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <!-- 左侧分类 -->
+            <aside class="sidebar">
+                <h3 class="category-title">图书分类</h3>
+                <ul class="category-list">
+                    <li><a href="#">小说</a></li>
+                    <li><a href="#">传记</a></li>
+                    <li><a href="#">历史</a></li>
+                    <li><a href="#">哲学</a></li>
+                    <li><a href="#">经济</a></li>
+                    <li><a href="#">科普</a></li>
+                    <li><a href="#">艺术</a></li>
+                </ul>
+                
+                <div class="filter-section">
+                    <div class="filter-dropdown" id="filter-dropdown">
+                        <button class="filter-btn">价格筛选 ▼</button>
+                        <div class="filter-options">
+                            <label><input type="checkbox"> 0-50元</label>
+                            <label><input type="checkbox"> 50-100元</label>
+                            <label><input type="checkbox"> 100元以上</label>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- 中间内容 -->
+            <main class="content">
+                <h2 class="section-title">热门推荐</h2>
+                <div class="book-grid">
+                    <div class="book-card">
+                        <div class="book-image" >
+                             <img src="橘子不是唯一的水果.jpg" alt="橘子不是唯一的水果">
+                            <div class="book-overlay">
+                               
+                                <button class="quick-view">快速查看</button>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3>橘子不是唯一的水果</h3>
+                            <p class="price">¥59.00</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 图书卡片2 -->
+                    <div class="book-card">
+                        <div class="book-image" >
+                            <img src="当光有了形状.jpg" alt="当光有了形状">
+                            <div class="book-overlay">
+                                <button class="quick-view">快速查看</button>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3>当光有了形状</h3>
+                            <p class="price">¥45.00</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 图书卡片3 -->
+                    <div class="book-card">
+                        <div class="book-image" >
+                           <img src="不晚.jpg" alt="不晚"> 
+                            <div class="book-overlay">
+                                <button class="quick-view">快速查看</button>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3>不晚</h3>
+                            <p class="price">¥68.00</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 图书卡片4 -->
+                    <div class="book-card">
+                        <div class="book-image" >
+                             <img src="百年孤独.jpg" alt="百年孤独">
+                            <div class="book-overlay">
+                                <button class="quick-view">快速查看</button>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3>百年孤独</h3>
+                            <p class="price">¥49.00</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 图书卡片5 -->
+                    <div class="book-card">
+                        <div class="book-image" >
+                            <img src="活着.jpg" alt="活着">
+                            <div class="book-overlay">
+                                <button class="quick-view">快速查看</button>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3>活着</h3>
+                            <p class="price">¥38.00</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 图书卡片6 -->
+                    <div class="book-card">
+                        <div class="book-image" >
+                            <img src="追风筝的人.jpg" alt="追风筝的人">
+                            <div class="book-overlay">
+                                <button class="quick-view">快速查看</button>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <h3>追风筝的人</h3>
+                            <p class="price">¥42.00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">新书上市</h2>
+                <div class="new-books">
+                    <table class="book-list">
+                        <tr>
+                            <td><img src="行为心理学.jpg" alt="行为心理学"></td>
+                            <td><a href="#">行为心理学</a></td>
+                            <td class="price">¥32.00</td>
+                        </tr>
+                        <tr>
+                            <td><img src="月亮与六便士.jpg" alt="月亮与六便士"></td>
+                            <td><a href="#">月亮与六便士</a></td>
+                            <td class="price">¥48.00</td>
+                        </tr>
+                        <tr>
+                            <td><img src="自卑与超越.jpg" alt="自卑与超越"></td>
+                            <td><a href="#">自卑与超越</a></td>
+                            <td class="price">¥55.00</td>
+                        </tr>
+                        <tr>
+                            <td><img src="人类简史.jpg" alt="人类简史"></td>
+                            <td><a href="#">人类简史</a></td>
+                            <td class="price">¥68.00</td>
+                        </tr>
+                    </table>
+                </div>  
+            </main>
+            
+            <!-- 右侧促销 -->
+            <aside class="promo-sidebar">
+                <div class="promo-item">
+                    <img src="精装三册.jpg" alt="精装三册促销">
+                </div>
+                <div class="promo-item">
+                    <img src="第七天.jpg" alt="第七天促销">
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取图书分类菜单
+            const bookCategory = document.querySelector('.dropdown');
+            const dropdown = bookCategory.querySelector('.dropdown-menu');
+
+            // 点击事件监听
+            bookCategory.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                dropdown.classList.toggle('show');
+            });
+
+            // 点击页面其他地方关闭菜单
+            document.addEventListener('click', function(event) {
+                if (!bookCategory.contains(event.target)) {
+                    dropdown.classList.remove('show');
+                }
+            });
+            
+            // 价格筛选下拉菜单
+            const filterBtn = document.querySelector('.filter-btn');
+            const filterOptions = document.querySelector('.filter-options');
+            
+            filterBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                filterOptions.style.display = filterOptions.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // 点击页面其他地方关闭筛选菜单
+            document.addEventListener('click', function() {
+                filterOptions.style.display = 'none';
+            });
+            
+            // 阻止筛选菜单内部点击事件冒泡
+            filterOptions.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            
+            // 登录功能
+            const loginModal = document.getElementById('login-modal');
+            const loginTrigger = document.getElementById('login-trigger');
+            const closeLogin = document.getElementById('close-login');
+            const loginForm = document.getElementById('login-form');
+            const beforeLogin = document.getElementById('before-login');
+            const afterLogin = document.getElementById('after-login');
+            const userName = document.getElementById('user-name');
+            const userAvatar = document.getElementById('user-avatar');
+            const logoutBtn = document.getElementById('logout-btn');
+            
+            // 打开登录弹窗
+            loginTrigger.addEventListener('click', function() {
+                loginModal.classList.add('active');
+            });
+            
+            // 关闭登录弹窗
+            closeLogin.addEventListener('click', function() {
+                loginModal.classList.remove('active');
+            });
+            
+            // 点击弹窗外部关闭
+            loginModal.addEventListener('click', function(e) {
+                if (e.target === loginModal) {
+                    loginModal.classList.remove('active');
+                }
+            });
+            
+            // 登录表单提交
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // 简单验证
+                if (username && password) {
+                    // 模拟登录成功
+                    loginSuccess(username);
+                } else {
+                    alert('请输入用户名和密码');
+                }
+            });
+            
+            // 登录成功处理
+            function loginSuccess(username) {
+                // 关闭登录弹窗
+                loginModal.classList.remove('active');
+                
+                // 切换显示状态
+                beforeLogin.style.display = 'none';
+                afterLogin.style.display = 'flex';
+                
+                // 设置用户信息
+                userName.textContent = username;
+                userAvatar.textContent = username.charAt(0).toUpperCase();
+                
+                // 清空表单
+                loginForm.reset();
+                
+                // 保存登录状态到本地存储
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('username', username);
+            }
+            
+            // 退出登录
+            logoutBtn.addEventListener('click', function() {
+                // 切换显示状态
+                beforeLogin.style.display = 'block';
+                afterLogin.style.display = 'none';
+                
+                // 清除本地存储
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+            });
+            
+            // 检查本地存储中的登录状态
+            function checkLoginStatus() {
+                const isLoggedIn = localStorage.getItem('isLoggedIn');
+                const username = localStorage.getItem('username');
+                
+                if (isLoggedIn === 'true' && username) {
+                    loginSuccess(username);
+                }
+            }
+            
+            // 页面加载时检查登录状态
+            checkLoginStatus();
+            
+            // 注册链接点击事件
+            document.getElementById('register-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('注册功能正在开发中，敬请期待！');
+            });
+        });
+    </script>
+</body>
+</html>
